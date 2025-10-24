@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package demo;
+
+// Service definition
+service DemoService {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+  rpc GetFibonacci (FibonacciRequest) returns (FibonacciResponse);
+}
+
+// Language enum
+enum Language {
+  EN = 0;
+  ES = 1;
+  FR = 2;
+}
+
+// Hello messages
+message HelloRequest {
+  string name = 1;
+  Language language = 2;
+}
+
+message HelloResponse {
+  string message = 1;
+  string timestamp = 2;
+}
+
+// Fibonacci messages
+message FibonacciRequest {
+  int32 digits = 1;
+}
+
+message FibonacciResponse {
+  repeated int64 numbers = 1;
+}
+
