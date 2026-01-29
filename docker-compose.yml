@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  rust-grpc-server:
+    build:
+      context: .
+      dockerfile: rust-grpc-server/Dockerfile
+    ports:
+      - "50051:50051"
+
+  springboot-client:
+    build:
+      context: .
+      dockerfile: springboot-client/Dockerfile
+    environment:
+      GRPC_CLIENT_DEMO_SERVICE_ADDRESS: "rust-grpc-server:50051"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - rust-grpc-server
