@@ -40,6 +40,15 @@ grpc-demo/
 
 ## Quick Start
 
+### Docker Compose (Recommended)
+
+```bash
+docker compose up --build
+```
+
+The Spring Boot REST API will be available at `http://localhost:8080`, and the Rust gRPC
+server will listen on `localhost:50051`.
+
 ### 1. Start the Rust gRPC Server
 
 ```bash
@@ -187,7 +196,7 @@ springdoc.swagger-ui.tagsSorter=alpha
 
 The Rust server is configured in `src/main.rs`:
 - **Port**: 50051
-- **Address**: `[::1]:50051` (IPv6 localhost)
+- **Address**: `[::]:50051` (all interfaces)
 
 ## Protocol Buffer Definitions
 
